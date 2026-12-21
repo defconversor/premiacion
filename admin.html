@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel · Defontana Awards 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#18181B; --gold:#C9A45C; --gold-soft:#F6EBD3; --bg:#FAF9F6; --orange:#EA580C; --muted:#71717A; --line:#E8E4DA; --ok:#16A34A; --err:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+  [hidden] { display:none !important; }
+  header { background:var(--ink); color:#fff; padding:14px 22px; display:flex; align-items:center; gap:14px; border-bottom:2px solid var(--gold); flex-wrap:wrap; }
+  header b { color:var(--gold); letter-spacing:.14em; font-size:.82rem; }
+  header .sp { margin-left:auto; }
+  nav { display:flex; gap:4px; padding:10px 18px 0; background:#fff; border-bottom:1px solid var(--line); overflow-x:auto; position:sticky; top:0; z-index:5; }
+  nav button { background:none; border:0; padding:12px 14px; font:inherit; font-weight:600; font-size:.9rem; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; white-space:nowrap; }
+  nav button.on { color:var(--ink); border-color:var(--gold); }
+  main { max-width:1100px; margin:0 auto; padding:22px 16px 60px; }
+  h2 { margin:0 0 14px; font-size:1.3rem; letter-spacing:-.02em; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px; margin-bottom:16px; box-shadow:0 4px 16px rgba(24,24,27,.05); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px; border-top:3px solid var(--gold); }
+  .kpi .n { font-size:1.9rem; font-weight:800; letter-spacing:-.03em; }
+  .kpi .l { font-size:.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th { text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding:8px 10px; border-bottom:2px solid var(--line); }
+  td { padding:10px; border-bottom:1px solid var(--line); vertical-align:middle; }
+  .wrap { overflow-x:auto; }
+  .btn { border:0; border-radius:10px; padding:9px 16px; font:inherit; font-weight:700; font-size:.85rem; cursor:pointer; background:var(--ink); color:var(--gold); }
+  .btn.ghost { background:#fff; color:var(--ink); border:1.5px solid var(--line); }
+  .btn.sm { padding:5px 10px; font-size:.76rem; border-radius:8px; }
+  .btn.warn { background:#fff; color:var(--err); border:1.5px solid #f3c4bf; }
+  .btn:disabled { opacity:.5; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:99px; font-size:.75rem; font-weight:700; }
+  .pill.ok { background:#DCFCE7; color:#166534; } .pill.pend { background:#FEF3C7; color:#92400E; } .pill.off { background:#EEE; color:#666; }
+  .code { font-family:ui-monospace,Menlo,monospace; letter-spacing:.12em; background:#F4F2EC; padding:3px 8px; border-radius:6px; cursor:pointer; }
+  input, select, textarea { font:inherit; padding:9px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; max-width:100%; }
+  input:focus, select:focus { outline:none; border-color:var(--gold); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .err { background:#fee4e2; color:var(--err); border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .ok { background:#DCFCE7; color:#166534; border-radius:10px; padding:10px 14px; margin:10px 0; }
+  .muted { color:var(--muted); } .small { font-size:.85rem; }
+  .cat { margin-bottom:14px; }
+  .cat h3 { margin:0 0 8px; font-size:1.05rem; }
+  .grp { font-size:.72rem; color:var(--gold); font-weight:800; text-transform:uppercase; letter-spacing:.1em; }
+  .nom { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .nom .pos { width:34px; font-weight:800; }
+  .nom .nm { flex:1; font-weight:600; }
+  .nom .bar { flex:1; max-width:200px; height:8px; background:#EFEBE0; border-radius:99px; overflow:hidden; }
+  .nom .bar i { display:block; height:100%; background:linear-gradient(90deg,var(--gold),var(--orange)); }
+  .badge { background:var(--orange); color:#fff; border-radius:99px; padding:2px 10px; font-size:.72rem; font-weight:700; margin-left:8px; }
+  .quote { border-left:3px solid var(--gold); padding:6px 12px; margin:8px 0; background:#FFFDF8; border-radius:0 8px 8px 0; }
+  .gate { max-width:380px; margin:12vh auto; background:#fff; border:1px solid var(--line); border-radius:22px; padding:28px; text-align:center; box-shadow:0 10px 40px rgba(24,24,27,.1); }
+  .gate input { width:100%; margin:14px 0; text-align:center; }
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <div style="font-size:2.6rem">🏆</div>
+  <h2 style="margin:6px 0">Panel de administración</h2>
+  <div class="muted small">Defontana Awards 2026</div>
+  <input type="password" id="key" placeholder="Clave de administrador" autocomplete="off">
+  <div id="gateErr"></div>
+  <button class="btn" style="width:100%;padding:12px" id="enter">Entrar</button>
+</div>
+
+<div id="app" hidden>
+  <header><b>DEFONTANA AWARDS 2026</b><span class="muted small" style="color:#a1a1aa">Panel privado</span>
+    <span class="sp"><button class="btn ghost sm" id="refresh">↻ Actualizar</button> <button class="btn ghost sm" id="out">Salir</button></span></header>
+  <nav id="tabs"></nav>
+  <main id="view"></main>
+</div>
+
+<script src="config.js"></script>
+<script>
+"use strict";
+const CFG = window.DA_CONFIG || {};
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let KEY = ""; let TAB = "dash"; let CACHE = {}; let MSG = "";
+
+async function api(action, data) {
+  if (!CFG.ENDPOINT) return { ok: false, error: "Falta ENDPOINT en config.js" };
+  try {
+    const r = await fetch(CFG.ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ action, adminKey: KEY }, data || {})) });
+    return await r.json();
+  } catch (e) { return { ok: false, error: "No se pudo conectar con el servidor." }; }
+}
+
+/* ---------- Acceso ---------- */
+async function enter() {
+  KEY = $("#key").value.trim(); if (!KEY) return;
+  $("#enter").disabled = true;
+  const r = await api("adminLogin");
+  $("#enter").disabled = false;
+  if (!r.ok) { $("#gateErr").innerHTML = `<div class="err">${esc(r.error)}</div>`; return; }
+  try { sessionStorage.setItem("da26:adm", KEY); } catch (e) {}
+  $("#gate").hidden = true; $("#app").hidden = false; buildTabs(); load();
+}
+$("#enter").onclick = enter;
+$("#key").addEventListener("keydown", e => { if (e.key === "Enter") enter(); });
+$("#out").onclick = () => { try { sessionStorage.removeItem("da26:adm"); } catch (e) {} location.reload(); };
+$("#refresh").onclick = () => load();
+try { const k = sessionStorage.getItem("da26:adm"); if (k) { $("#key").value = k; enter(); } } catch (e) {}
+
+/* ---------- Pestañas ---------- */
+const TABS = [["dash", "Dashboard"], ["part", "Participantes"], ["res", "Resultados"], ["ane", "Anécdotas"], ["agr", "Agradecimientos"], ["resp", "Preguntas"], ["cat", "Categorías"], ["cfg", "Configuración"]];
+function buildTabs() {
+  $("#tabs").innerHTML = TABS.map(t => `<button data-t="${t[0]}" class="${t[0] === TAB ? "on" : ""}">${t[1]}</button>`).join("");
+  $("#tabs").onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; TAB = b.dataset.t; MSG = ""; buildTabs(); load(); };
+}
+const NEED = { dash: "adminSummary", part: "adminSummary", res: "adminResults", ane: "adminStories", agr: "adminThanks", resp: "adminAnswers", cat: "adminCategories", cfg: "adminSummary" };
+async function load() {
+  $("#view").innerHTML = '<div class="muted">Cargando…</div>';
+  const r = await api(NEED[TAB]);
+  if (!r.ok) { $("#view").innerHTML = `<div class="err">${esc(r.error)}</div>`; return; }
+  CACHE[TAB] = r.data; draw();
+}
+function draw() {
+  const d = CACHE[TAB]; const m = MSG ? `<div class="${MSG.startsWith("!") ? "err" : "ok"}">${esc(MSG.replace(/^!/, ""))}</div>` : "";
+  $("#view").innerHTML = m + ({ dash: vDash, part: vPart, res: vRes, ane: vAne, agr: vAgr, resp: vResp, cat: vCat, cfg: vCfg }[TAB])(d);
+}
+async function doAct(action, data, okMsg) {
+  const r = await api(action, data);
+  MSG = r.ok ? (okMsg || "Listo.") : "!" + r.error;
+  await load(); return r;
+}
+
+/* ---------- CSV ---------- */
+function csv(name, headers, rows) {
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const txt = "\ufeff" + [headers.map(q).join(";")].concat(rows.map(r => r.map(q).join(";"))).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([txt], { type: "text/csv;charset=utf-8" })); a.download = name + ".csv"; a.click();
+}
+const fdate = s => s ? new Date(s).toLocaleString("es-CL") : "";
+
+/* ---------- Dashboard ---------- */
+function vDash(d) {
+  const k = d.kpi, c = d.config;
+  const top = d.topCategorias.map(t => `<div class="nom"><span class="nm">${esc(t.nombre)}</span><div class="bar"><i style="width:${Math.min(100, t.votos * 4)}%"></i></div><b>${t.votos}</b></div>`).join("");
+  const aud = d.auditoria.map(a => `<tr><td class="small muted">${esc(fdate(a.fecha))}</td><td><b>${esc(a.accion)}</b></td><td>${esc(a.detalle)}</td></tr>`).join("") || '<tr><td class="muted">Sin actividad</td></tr>';
+  return `<h2>Resumen general</h2>
+  <div class="kpis">
+    <div class="kpi"><div class="n">${k.habilitados}</div><div class="l">Participantes habilitados</div></div>
+    <div class="kpi"><div class="n">${k.recibidas}</div><div class="l">Votaciones recibidas</div></div>
+    <div class="kpi"><div class="n">${String(k.participacion).replace(".", ",")}%</div><div class="l">Participación</div></div>
+    <div class="kpi"><div class="n">${k.pendientes}</div><div class="l">Votos pendientes</div></div>
+    <div class="kpi"><div class="n">${k.reconocimientos}</div><div class="l">Reconocimientos</div></div>
+    <div class="kpi"><div class="n">${k.anecdotas}</div><div class="l">Anécdotas</div></div>
+    <div class="kpi"><div class="n">${k.agradecimientos}</div><div class="l">Agradecimientos</div></div>
+  </div>
+  <div class="card"><div class="row"><b>Estado de la plataforma:</b> <span class="pill ${c.estado === "abierta" ? "ok" : "pend"}">${esc(c.estado)}</span>
+    <span class="muted small">Cierre: ${esc(c.cierre ? fdate(c.cierre) : "sin fecha definida")}</span></div></div>
+  <div class="card"><h2 style="font-size:1.05rem">Categorías con mayor participación</h2>${top || '<div class="muted">Aún no hay votos.</div>'}</div>
+  <div class="card"><h2 style="font-size:1.05rem">Historial de actividad</h2><div class="wrap"><table><tbody>${aud}</tbody></table></div></div>`;
+}
+
+/* ---------- Participantes ---------- */
+function siteLink() { return new URL("index.html", location.href).href; }
+function vPart(d) {
+  const rows = d.participantes.map(p => `<tr>
+    <td><b>${esc(p.nombre)}</b><div class="muted small">${esc(p.id)}</div></td>
+    <td><span class="pill ${!p.activo ? "off" : p.estado === "enviado" ? "ok" : "pend"}">${!p.activo ? "Deshabilitado" : p.estado === "enviado" ? "Votó" : "Pendiente"}</span><div class="muted small">${esc(fdate(p.fecha))}</div></td>
+    <td><div class="row">
+      <button class="btn ghost sm" data-msg="${esc(p.id)}">Copiar mensaje</button>
+      <button class="btn ghost sm" data-ac="rename" data-id="${esc(p.id)}">Renombrar</button>
+      <button class="btn ghost sm" data-ac="active" data-id="${esc(p.id)}" data-v="${p.activo ? 0 : 1}">${p.activo ? "Deshabilitar" : "Habilitar"}</button>
+      ${p.estado === "enviado" ? `<button class="btn ghost sm" data-ac="reopen" data-id="${esc(p.id)}">Reabrir</button><button class="btn warn sm" data-ac="inval" data-id="${esc(p.id)}">Invalidar</button>` : ""}
+    </div></td></tr>`).join("");
+  return `<h2>Participantes</h2>
+  <div class="card"><div class="row"><input id="newName" placeholder="Nombre del nuevo integrante"><button class="btn" id="addP">Agregar</button>
+    <span class="sp" style="margin-left:auto"><button class="btn ghost" id="linkAll">Copiar mensaje para todos</button> <button class="btn ghost" id="expP">Exportar participación (CSV)</button></span></div></div>
+  <div class="card wrap"><table><thead><tr><th>Participante</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>${rows}</tbody></table>
+  <p class="muted small">Todos usan el mismo enlace: eligen su nombre en la lista y votan. Cada persona puede votar una sola vez. Si alguien votó por error o se hizo pasar por otro, usa «Reabrir» o «Invalidar».</p></div>`;
+}
+
+/* ---------- Resultados ---------- */
+const MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
+function vRes(d) {
+  const cards = d.filter(c => c.activo || c.totalVotos).map(c => {
+    const noms = c.nominados.map(n => `<div class="nom"><span class="pos">${MEDAL[n.posicion] || n.posicion + "."}</span><span class="nm">${esc(n.nombre)}</span>
+      <div class="bar"><i style="width:${Math.min(100, n.pct)}%"></i></div><span style="min-width:120px;text-align:right"><b>${n.votos}</b> voto${n.votos > 1 ? "s" : ""} · ${String(n.pct).replace(".", ",")}%</span></div>`).join("") || '<div class="muted small">Sin votos todavía.</div>';
+    return `<div class="card cat"><div class="grp">${esc(c.grupo)}</div><h3>${esc(c.emoji)} ${esc(c.nombre)}${c.empate ? '<span class="badge">EMPATE</span>' : ""}</h3>${noms}</div>`;
+  }).join("");
+  return `<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">Resultados por categoría</h2>
+    <span><button class="btn ghost" id="expR">Exportar ranking (CSV)</button> <button class="btn ghost" id="expW">Exportar ganadores (CSV)</button></span></div>
+    <div class="muted small" style="margin-bottom:12px">Se cuentan solo las votaciones válidas. Los empates se marcan para que decidas cómo resolverlos.</div>${cards}`;
+}
+
+/* ---------- Anécdotas / agradecimientos / preguntas ---------- */
+function vAne(d) {
+  const by = {}; d.forEach(a => (by[a.nominado] = by[a.nominado] || []).push(a));
+  const html = Object.keys(by).sort().map(n => `<div class="card"><h3 style="margin:0 0 6px">${esc(n)} <span class="muted small">· ${by[n].length}</span></h3>${by[n].map(a => `<div class="quote">${esc(a.texto)}<div class="muted small">— ${esc(a.votante)}</div></div>`).join("")}</div>`).join("") || '<div class="muted">Aún no hay anécdotas.</div>';
+  return `<div class="row" style="justify-content:space-between"><h2>Anécdotas</h2><button class="btn ghost" id="expA">Exportar (CSV)</button></div>${html}`;
+}
+function vAgr(d) {
+  const html = d.map(a => `<div class="card"><b>Para ${esc(a.para)}</b> <span class="muted small">· de ${esc(a.de)}${a.ocultarNombre ? " (pidió ocultar su nombre al destinatario)" : ""}</span><div class="quote">${esc(a.mensaje)}</div></div>`).join("") || '<div class="muted">Aún no hay mensajes.</div>';
+  return `<div class="row" style="justify-content:space-between"><h2>Agradecimientos</h2><button class="btn ghost" id="expG">Exportar (CSV)</button></div>${html}`;
+}
+function vResp(d) {
+  const by = {}; d.forEach(a => (by[a.pregunta] = by[a.pregunta] || []).push(a));
+  const html = Object.keys(by).map(q => `<div class="card"><h3 style="margin:0 0 6px">${esc(q)}</h3>${by[q].map(a => `<div class="quote">${esc(a.respuesta)}<div class="muted small">— ${esc(a.votante)}</div></div>`).join("")}</div>`).join("") || '<div class="muted">Aún no hay respuestas.</div>';
+  return `<div class="row" style="justify-content:space-between"><h2>Preguntas de fin de año</h2><button class="btn ghost" id="expQ">Exportar (CSV)</button></div>${html}`;
+}
+
+/* ---------- Categorías ---------- */
+function vCat(d) {
+  const row = c => `<tr data-id="${esc(c.id)}"><td><input class="f-emoji" style="width:56px" value="${esc(c.emoji)}"></td><td><input class="f-nombre" style="width:190px" value="${esc(c.nombre)}"></td>
+    <td><input class="f-desc" style="width:100%;min-width:220px" value="${esc(c.descripcion)}"></td><td><input class="f-grupo" style="width:200px" value="${esc(c.grupo)}"></td>
+    <td><input type="checkbox" class="f-act" ${c.activo ? "checked" : ""}></td><td><button class="btn sm" data-ac="savecat">Guardar</button></td></tr>`;
+  return `<h2>Categorías de premios</h2><div class="card wrap"><table><thead><tr><th>Emoji</th><th>Nombre</th><th>Descripción</th><th>Grupo</th><th>Activa</th><th></th></tr></thead>
+    <tbody>${d.map(row).join("")}${row({ id: "", emoji: "🏅", nombre: "", descripcion: "", grupo: "", activo: true }).replace("<tr ", '<tr style="background:#FFFDF8" ').replace("Guardar", "Agregar nueva")}</tbody></table>
+    <p class="muted small">Desactivar una categoría la oculta de la votación, pero conserva los votos que ya recibió. La última fila sirve para crear una categoría nueva.</p></div>`;
+}
+
+/* ---------- Configuración ---------- */
+function vCfg(d) {
+  const c = d.config;
+  return `<h2>Configuración</h2><div class="card">
+    <div class="row" style="margin-bottom:12px"><label style="width:190px"><b>Estado de la plataforma</b></label>
+      <select id="c-estado">${["preparación", "abierta", "cerrada", "finalizada"].map(e => `<option ${e === c.estado ? "selected" : ""}>${e}</option>`).join("")}</select>
+      <span class="muted small">Solo en «abierta» se puede votar.</span></div>
+    <div class="row" style="margin-bottom:12px"><label style="width:190px"><b>Fecha y hora de cierre</b></label><input type="datetime-local" id="c-cierre" value="${esc(c.cierre)}"><span class="muted small">Vacío = sin cierre automático.</span></div>
+    <div class="row" style="margin-bottom:12px"><label style="width:190px"><b>Premios por persona</b></label>mín <input id="c-min" type="number" min="1" max="10" style="width:70px" value="${c.min}"> máx <input id="c-max" type="number" min="1" max="10" style="width:70px" value="${c.max}"></div>
+    <div class="row" style="margin-bottom:12px"><label style="width:190px"><b>Nombre del evento</b></label><input id="c-evento" style="width:280px" value="${esc(c.evento)}"></div>
+    <div class="row" style="margin-bottom:16px"><label style="width:190px"><b>Subtítulo</b></label><input id="c-sub" style="width:280px" value="${esc(c.subtitulo)}"></div>
+    <button class="btn" id="saveCfg">Guardar configuración</button></div>`;
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", async e => {
+  const t = e.target;
+  if (t.dataset.copy) { copy(t.dataset.copy); MSG = "Código copiado."; return draw(); }
+  if (t.dataset.msg) {
+    const p = CACHE.part.participantes.find(x => x.id === t.dataset.msg);
+    copy(`Hola ${p.nombre.split(" ")[0]} 👋 ¡Ya puedes votar en Defontana Awards 2026! 🏆\n\nIngresa aquí: ${siteLink()}\nElige tu nombre en la lista y vota por tus compañeros.\n\n¡Gracias por participar!`);
+    MSG = "Mensaje copiado. Ya puedes pegarlo en WhatsApp o correo."; return draw();
+  }
+  const a = t.dataset.ac;
+  if (a === "rename") { const n = prompt("Nuevo nombre:"); if (n) doAct("adminRename", { id: t.dataset.id, nombre: n }, "Nombre actualizado."); }
+  if (a === "active") doAct("adminSetActive", { id: t.dataset.id, activo: t.dataset.v === "1" }, "Actualizado.");
+  if (a === "reopen") { const m = prompt("Motivo para reabrir esta votación:"); if (m) doAct("adminReopen", { id: t.dataset.id, motivo: m }, "Votación reabierta. Esa persona puede volver a votar."); }
+  if (a === "inval") { const m = prompt("Motivo para invalidar este envío:"); if (m) doAct("adminInvalidate", { id: t.dataset.id, motivo: m }, "Envío invalidado."); }
+  if (a === "savecat") {
+    const tr = t.closest("tr");
+    doAct("adminSaveCategory", { id: tr.dataset.id, emoji: tr.querySelector(".f-emoji").value, nombre: tr.querySelector(".f-nombre").value, descripcion: tr.querySelector(".f-desc").value, grupo: tr.querySelector(".f-grupo").value, activo: tr.querySelector(".f-act").checked }, "Categoría guardada.");
+  }
+  switch (t.id) {
+    case "linkAll": copy(`Hola equipo 👋 ¡Ya pueden votar en Defontana Awards 2026! 🏆\n\nIngresen aquí: ${siteLink()}\nElijan su nombre en la lista y voten por sus compañeros.\n\n¡Gracias por participar!`); MSG = "Mensaje copiado. Ya puedes pegarlo en el grupo del equipo."; draw(); break;
+    case "addP": { const n = $("#newName").value.trim(); if (n) doAct("adminAddParticipant", { nombre: n }, "Participante agregado."); break; }
+    case "expP": csv("participacion", ["ID", "Nombre", "Estado", "Fecha de envío"], CACHE.part.participantes.map(p => [p.id, p.nombre, !p.activo ? "Deshabilitado" : p.estado === "enviado" ? "Votó" : "Pendiente", p.fecha])); break;
+    case "expR": csv("ranking_por_categoria", ["Categoría", "Posición", "Nominado", "Votos", "Porcentaje"], CACHE.res.flatMap(c => c.nominados.map(n => [c.nombre, n.posicion, n.nombre, n.votos, n.pct]))); break;
+    case "expW": csv("ganadores", ["Categoría", "Ganador(es)", "Votos", "Empate"], CACHE.res.filter(c => c.ganadores.length).map(c => { const w = c.nominados.filter(n => c.ganadores.includes(n.id)); return [c.nombre, w.map(x => x.nombre).join(" / "), w[0].votos, c.empate ? "SÍ" : "NO"]; })); break;
+    case "expA": csv("anecdotas", ["Compañero", "Votante", "Anécdota"], CACHE.ane.map(a => [a.nominado, a.votante, a.texto])); break;
+    case "expG": csv("agradecimientos", ["De", "Para", "Mensaje", "Ocultar nombre"], CACHE.agr.map(a => [a.de, a.para, a.mensaje, a.ocultarNombre ? "SÍ" : "NO"])); break;
+    case "expQ": csv("preguntas_fin_de_ano", ["Pregunta", "Votante", "Respuesta"], CACHE.resp.map(a => [a.pregunta, a.votante, a.respuesta])); break;
+    case "saveCfg": {
+      const pairs = [["Estado", $("#c-estado").value], ["Cierre", $("#c-cierre").value], ["MinPremios", $("#c-min").value], ["MaxPremios", $("#c-max").value], ["Evento", $("#c-evento").value], ["Subtítulo", $("#c-sub").value]];
+      let last = { ok: true };
+      // el máximo primero si sube, el mínimo primero si baja: probamos en ambos órdenes
+      for (const [k, v] of pairs) { last = await api("adminSetConfig", { clave: k, valor: v }); if (!last.ok) break; }
+      if (!last.ok) { for (const [k, v] of [pairs[3], pairs[2]]) { last = await api("adminSetConfig", { clave: k, valor: v }); if (!last.ok) break; } }
+      MSG = last.ok ? "Configuración guardada." : "!" + last.error; await load(); break;
+    }
+  }
+});
+function copy(txt) {
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).catch(() => prompt("Copia el texto:", txt));
+  else prompt("Copia el texto:", txt);
+}
+</script>
+</body>
+</html>
