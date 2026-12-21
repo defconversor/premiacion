@@ -78,7 +78,7 @@
   .saved { margin-left:auto; font-size:.76rem; color:var(--muted); }
 
   /* ---------- Navegación de compañeros ---------- */
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:thin; }
+  .chips { position:relative; display:flex; gap:8px; overflow-x:auto; padding:2px 2px 10px; scrollbar-width:thin; }
   .chip { flex:none; display:flex; align-items:center; gap:6px; padding:6px 12px 6px 6px; border-radius:99px; border:1.5px solid var(--line); background:#fff; cursor:pointer; font:inherit; font-size:.8rem; font-weight:600; color:var(--ink); }
   .chip .av { width:24px; height:24px; font-size:.65rem; }
   .chip.done { border-color:var(--gold); background:var(--gold-soft); }
@@ -261,8 +261,10 @@ function render() {
   document.body.classList.toggle("dark", dark);
   renderProgress();
   const views = { welcome: vWelcome, vote: vVote, questions: vQuestions, thanks: vThanks, review: vReview, done: vDone, closed: vClosed, already: vAlready, loading: () => '<div class="loading">Cargando…</div>' };
+  const y = window.scrollY;
   $("#view").innerHTML = views[S.step]();
-  if (S.step === "vote") { const c = document.querySelector(".chip.cur"); if (c) c.scrollIntoView({ inline: "center", block: "nearest" }); }
+  window.scrollTo(0, y);
+  if (S.step === "vote") { const c = document.querySelector(".chip.cur"); if (c && c.parentElement) { const p = c.parentElement; p.scrollLeft = c.offsetLeft - (p.clientWidth - c.offsetWidth) / 2; } }
 }
 function renderProgress() {
   const box = $("#progress");
