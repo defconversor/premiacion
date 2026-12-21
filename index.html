@@ -233,7 +233,7 @@ function loadDraft() {
       if (v) S.votes[t.id] = { awards: (v.awards || []).filter(a => catIds.has(a)).slice(0, S.cfg.max), insufficient: !!v.insufficient, story: String(v.story || "") };
     });
     S.answers = d.answers || {};
-    S.thanks = (d.thanks || []).filter(m => S.team.some(t => t.id === m.to));
+    S.thanks = (d.thanks || []).filter(m => (m.to === "TODOS" || S.team.some(t => t.id === m.to)));
     S.idx = Math.min(Math.max(d.idx || 0, 0), S.team.length - 1);
     S.submissionId = d.submissionId || null;
     S.savedAt = d.savedAt || null;
@@ -344,14 +344,14 @@ function vQuestions() {
 }
 
 function vThanks() {
-  const opts = '<option value="">Elige a un compañero…</option>' + S.team.map(t => `<option value="${esc(t.id)}">${esc(t.nombre)}</option>`).join("");
+  const opts = '<option value="">Elige un destinatario…</option><option value="TODOS">👥 Todo el equipo</option>' + S.team.map(t => `<option value="${esc(t.id)}">${esc(t.nombre)}</option>`).join("");
   const blocks = S.thanks.map((m, i) => `<div class="msgblock"><div class="top2"><span>Mensaje ${i + 1}</span><button class="linkbtn" data-a="delThanks" data-i="${i}">Quitar</button></div>
     <label class="lbl" style="margin-top:0">Destinatario</label>
     <select data-t="to" data-i="${i}">${opts.replace(`value="${esc(m.to)}"`, `value="${esc(m.to)}" selected`)}</select>
     <label class="lbl">Tu mensaje</label>
     <textarea data-t="text" data-i="${i}" maxlength="800" placeholder="Gracias por acompañarme, ayudarme y hacer este año especial…">${esc(m.text)}</textarea>
     <label class="check"><input type="checkbox" data-t="hide" data-i="${i}" ${m.hide ? "checked" : ""}> Ocultar mi nombre al destinatario</label></div>`).join("");
-  return `<div class="card"><h2>💌 Un mensaje especial</h2><p class="muted small">Opcional. Reconoce a alguien que haya hecho una diferencia en tu año. Puedes escribirle a más de un compañero.</p>
+  return `<div class="card"><h2>💌 Un mensaje especial</h2><p class="muted small">Opcional. Reconoce a alguien que haya hecho una diferencia en tu año, o deja un mensaje para todo el equipo. Puedes escribir más de uno.</p>
     <div class="note">Los mensajes serán visibles para el organizador y podrán consolidarse en tarjetas personalizadas.</div>
     ${blocks}<button class="btn ghost" style="margin-top:14px" data-a="addThanks">+ Agregar mensaje</button>
     ${S.error ? `<div class="alert err">${esc(S.error)}</div>` : ""}
@@ -367,7 +367,7 @@ function vReview() {
     return `<div class="sum-row"><div style="display:flex;justify-content:space-between;gap:8px"><span class="nm">${esc(t.nombre)}</span><button class="linkbtn" style="color:var(--orange)" data-a="goVote" data-i="${i}">Editar</button></div>${body}${v.story && !v.insufficient ? `<div class="story">“${esc(v.story)}”</div>` : ""}</div>`;
   }).join("");
   const ans = S.questions.filter(q => (S.answers[q.id] || "").trim()).map(q => `<div class="sum-row"><div class="nm">${esc(q.pregunta)}</div><div>${esc(S.answers[q.id])}</div></div>`).join("") || '<div class="muted small">No respondiste preguntas adicionales.</div>';
-  const th = S.thanks.filter(m => m.to && m.text.trim()).map(m => { const t = S.team.find(x => x.id === m.to); return `<div class="sum-row"><div class="nm">Para ${esc(t ? t.nombre : "")}${m.hide ? " · sin tu nombre" : ""}</div><div>${esc(m.text)}</div></div>`; }).join("") || '<div class="muted small">No escribiste mensajes de agradecimiento.</div>';
+  const th = S.thanks.filter(m => m.to && m.text.trim()).map(m => { const t = S.team.find(x => x.id === m.to); return `<div class="sum-row"><div class="nm">Para ${m.to === "TODOS" ? "todo el equipo" : esc(t ? t.nombre : "")}${m.hide ? " · sin tu nombre" : ""}</div><div>${esc(m.text)}</div></div>`; }).join("") || '<div class="muted small">No escribiste mensajes de agradecimiento.</div>';
   const pend = S.team.filter(t => !isDone(t.id));
   return `<div class="card"><h2>Resumen de tu votación</h2><p class="muted small">Revisa todo antes de enviar.</p>
     <div class="sum-sec"><h3>Compañeros <span class="muted small">${doneCount()} de ${S.team.length}</span></h3>${rows}</div>
